@@ -27,6 +27,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import br.com.bugnacio.techos.repository.EquipamentoRepository;
 
+import org.springframework.security.access.prepost.PreAuthorize;
+
 import br.com.bugnacio.techos.model.Equipamento;
 import br.com.bugnacio.techos.model.OrdemServico;
 import br.com.bugnacio.techos.model.StatusOS;
@@ -262,6 +264,7 @@ public class OrdemServicoController {
     }
 
     // ---------- EXCLUIR (exige a senha) ----------
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/{id}/excluir")
     public String excluir(@PathVariable("id") Long id,
             @RequestParam(value = "senha", required = false) String senha, RedirectAttributes redirect) {

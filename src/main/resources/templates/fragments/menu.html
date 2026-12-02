@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- MENU ÚNICO. Cada tela chama:  <nav th:replace="~{fragments/menu :: menu('os')}"></nav>
+     O texto entre aspas diz qual item fica destacado:
+     painel, clientes, equipamentos, os, estoque ou usuarios (vazio = nenhum). -->
+<nav th:fragment="menu(ativo)" class="navbar navbar-expand-lg navbar-techos sticky-top" data-bs-theme="dark">
+  <div class="container-xl">
+    <a class="navbar-brand" th:href="@{/}"><span class="brand-mark">T</span>TechOS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-lg-3 me-auto">
+        <li class="nav-item"><a class="nav-link" th:classappend="${ativo == 'painel'} ? 'active'" th:href="@{/}">Painel</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${ativo == 'clientes'} ? 'active'" th:href="@{/clientes}">Clientes</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${ativo == 'equipamentos'} ? 'active'" th:href="@{/equipamentos}">Equipamentos</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${ativo == 'os'} ? 'active'" th:href="@{/os}">Ordens de serviço</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${ativo == 'estoque'} ? 'active'" th:href="@{/estoque}">Estoque</a></li>
+
+        <!-- Só o ADMIN vê o gerenciamento de usuários -->
+        <li class="nav-item" th:if="${ehAdmin}"><a class="nav-link" th:classappend="${ativo == 'usuarios'} ? 'active'" th:href="@{/usuarios}">Usuários</a></li>
+      </ul>
+
+      <!-- Quem está logado e o botão Sair -->
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-white-50 small">
+          <span th:text="${usuarioNome}">admin</span>
+          <span class="badge text-bg-secondary ms-1" th:text="${ehAdmin} ? 'Administrador' : 'Técnico'">Administrador</span>
+        </span>
+        <!-- Sair precisa ser POST (por isso é um formulário; o token CSRF entra sozinho) -->
+        <form th:action="@{/logout}" method="post" class="m-0">
+          <button class="btn btn-sm btn-outline-light" type="submit">Sair</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+
+</body>
+</html>
